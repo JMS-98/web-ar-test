@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>웹 AR 색칠 연등 테스트</title>
+<meta name="claude:search" content="연등 도안을 손가락으로 색칠하면 바로 옆 3D 연등에 그 그림이 입혀지고, 지원되는 휴대폰에서는 AR로 내 공간에 띄워 보는 웹 페이지입니다. 앱 설치 없이 브라우저만으로 도는 웹 AR 체험 시제품으로, 단청 색의 띠 아래 3D 뷰어와 색칠판이 나란히 놓여 있습니다. 색칠 놀이, 웹 XR 데모, 컬러링 AR 체험과 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7f1,#14201d);--ink:light-dark(#1d2421,#eef2ef);--soft:light-dark(#5a625e,#aab5b0);
+--band:#1f5c4f;--bandInk:#f6f1e7;--accent:#d4452b;--gold:#e9b949;--card:light-dark(#ffffff,#1c2b27);--line:light-dark(#e4ddd2,#2c3e39)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:var(--bandInk);padding:28px 16px 22px}
+header div,main,footer{max-width:1240px;margin:0 auto}
+h1{font:400 clamp(30px,5vw,46px)/1.1 "Gowun Dodum",sans-serif;margin:0 0 8px}
+header p{margin:0;max-width:60ch;color:#d9e6e0}
+ol.steps{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:16px 0 0;font-weight:700}
+ol.steps li{display:flex;align-items:center;gap:8px}
+ol.steps b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#2a1d05;font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 16px 8px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+h2{font:700 19px/1.3 "Noto Sans KR",sans-serif;margin:2px 0 10px}
+model-viewer{width:100%;height:min(62vh,560px);background:radial-gradient(circle at 50% 40%,light-dark(#fff8ea,#25362f),light-dark(#efe6d6,#121b18));border-radius:12px;--poster-color:transparent}
+#arBtn{position:absolute;right:12px;bottom:12px;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:700 16px "Noto Sans KR",sans-serif;box-shadow:0 4px 14px #0004;cursor:pointer}
+#arNote{margin:10px 2px 0;color:var(--soft);font-size:15px}
+#arNote strong{color:var(--ink)}
+.pad{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);touch-action:none;background:#fff}
+.pad canvas{display:block;width:100%;height:auto;aspect-ratio:2/1;cursor:crosshair}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 1px #0003;cursor:pointer}
+.sw[aria-pressed=true]{border-color:var(--ink);transform:scale(1.08)}
+button.t{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}
+button.t[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hint{color:var(--soft);font-size:14px;margin:10px 2px 0}
+.dev{grid-column:1/-1}
+.devs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.devs div{border-inline-start:4px solid var(--band);padding:4px 12px}
+.devs h3{margin:0 0 4px;font-size:16px}.devs p{margin:0;color:var(--soft);font-size:15px}
+footer{padding:10px 16px 28px;color:var(--soft);font-size:13px}
+@media(max-width:899px){model-viewer{height:min(48vh,440px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>내 손끝의 색이 3D 연등이 됩니다</h1>
+<p>아래 도안을 색칠하면 3D 연등에 바로 입혀집니다. 앱을 설치하지 않고 브라우저만으로 돌아가는 웹 AR 시험 페이지입니다.</p>
+<ol class="steps"><li><b>1</b>색칠하기</li><li><b>2</b>3D로 돌려 보기</li><li><b>3</b>AR로 내 공간에 띄우기</li></ol>
+</div></header>
+<main>
+<section>
+<h2>3D 연등</h2>
+<model-viewer id="mv" src="lantern.glb" alt="색칠한 그림이 입혀진 3D 연등" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="20deg" shadow-intensity="1" exposure="1.05" environment-image="neutral" camera-orbit="0deg 78deg 2.1m" ar ar-modes="webxr quick-look" ar-scale="auto">
+<button slot="ar-button" id="arBtn">AR로 보기</button>
+</model-viewer>
+<p id="arNote">3D 연등을 불러오는 중입니다…</p>
+</section>
+<section>
+<h2>도안 색칠하기</h2>
+<div class="pad"><canvas id="cv" width="1024" height="512" aria-label="연등 색칠 도안"></canvas></div>
+<div class="row" id="pal" role="group" aria-label="색 고르기"></div>
+<div class="row">
+<button class="t" id="tFill" aria-pressed="true">칸 채우기</button>
+<button class="t" id="tBrush" aria-pressed="false">붓</button>
+<button class="t" id="undo">되돌리기</button>
+<button class="t" id="demo">예시 색칠</button>
+<button class="t" id="reset">처음부터</button>
+</div>
+<p class="hint">칸 채우기는 선 안쪽을 한 번에 칠하고, 붓은 자유롭게 그립니다. 도안의 왼쪽 끝과 오른쪽 끝은 연등 뒤쪽에서 이어집니다.</p>
+</section>
+<section class="dev">
+<h2>기기별로 이렇게 보입니다</h2>
+<div class="devs">
+<div><h3>안드로이드 · 크롬, 삼성 인터넷</h3><p>"AR로 보기"를 누르고 바닥을 비추면 색칠한 연등이 내 공간에 놓입니다(WebXR).</p></div>
+<div><h3>아이폰 · 사파리</h3><p>"AR로 보기"를 누르면 애플의 AR 보기(Quick Look)로 열립니다.</p></div>
+<div><h3>PC</h3><p>색칠과 3D 회전은 되지만 AR은 휴대폰에서만 됩니다.</p></div>
+<div><h3>꼭 HTTPS 주소에서</h3><p>브라우저는 보안 주소(https://)에서만 AR을 허용합니다. 미리보기 창 안에서는 AR이 막힐 수 있습니다.</p></div>
+</div>
+</section>
+</main>
+<footer><div>이머시브랩 웹 AR 시험 페이지 · 연등 모델과 도안은 이 페이지용으로 직접 만든 것입니다 · 3D 뷰어: Google model-viewer 4.4.0 (Apache-2.0)</div></footer>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+<script>
+{
+const W=1024,H=512,REP=6,CW=W/REP;
+const cols=['#d4452b','#f08a24','#e9b949','#f4d9a0','#e86f9a','#f7b8c9','#7bb661','#1f5c4f','#3a7bd5','#6b4fa0','#ffffff','#3b2a20'];
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d',{willReadFrequently:true});
+const paint=document.createElement('canvas');paint.width=W;paint.height=H;const pc=paint.getContext('2d',{willReadFrequently:true});
+const lines=document.createElement('canvas');lines.width=W;lines.height=H;const lc=lines.getContext('2d',{willReadFrequently:true});
+let color=cols[0],tool='fill',undoStack=[],drawing=false,last=null;
+
+/* 도안: 6번 반복되는 연꽃잎 무늬 (좌우 끝이 이어지도록 칸 안에 그림) */
+const seeds=[];
+function petal(c,cx,cy,w,h){c.beginPath();c.moveTo(cx,cy+h/2);c.quadraticCurveTo(cx-w,cy,cx,cy-h/2);c.quadraticCurveTo(cx+w,cy,cx,cy+h/2);c.closePath();c.stroke();}
+function drawLines(){
+lc.clearRect(0,0,W,H);lc.strokeStyle='#3b2a20';lc.lineWidth=5;lc.lineJoin='round';
+for(const y of [40,120,392,472]){lc.beginPath();lc.moveTo(0,y);lc.lineTo(W,y);lc.stroke();}
+seeds.length=0;
+for(let i=0;i<REP;i++){
+ const cx=i*CW+CW/2;
+ petal(lc,cx,256,CW*0.55,230);seeds.push([cx,190,'big']);
+ lc.beginPath();lc.arc(cx,256,22,0,7);lc.stroke();seeds.push([cx,256,'dot']);
+ petal(lc,i*CW,256,CW*0.22,150);seeds.push([i*CW+3,256,'side']);
+ for(const k of [-1,1]){lc.beginPath();lc.arc(cx+k*CW/4,80,18,0,7);lc.stroke();seeds.push([cx+k*CW/4,80,'top']);
+  lc.beginPath();lc.arc(cx+k*CW/4,432,18,0,7);lc.stroke();seeds.push([cx+k*CW/4,432,'bot']);}
+}
+petal(lc,W,256,CW*0.22,150);
+seeds.push([4,20,'band'],[4,80,'tband'],[4,432,'bband'],[4,492,'band2'],[CW*0.85,140,'bg']);
+}
+function compose(){ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.drawImage(paint,0,0);ctx.drawImage(lines,0,0);}
+function snapshot(){undoStack.push(pc.getImageData(0,0,W,H));if(undoStack.length>20)undoStack.shift();}
+function hex(c){const n=parseInt(c.slice(1),16);return[n>>16&255,n>>8&255,n&255];}
+
+/* 칸 채우기: 선(도안)을 경계로, 좌우는 이어진 띠로 취급 */
+function fill(x,y,c){
+ x=Math.floor(x);y=Math.floor(y);
+ const L=lc.getImageData(0,0,W,H).data,P=pc.getImageData(0,0,W,H),p=P.data;
+ const idx=(x,y)=>(y*W+x)*4;const s=idx(x,y);
+ if(L[s+3]>100)return false;
+ const t=[p[s],p[s+1],p[s+2],p[s+3]],[r,g,b]=hex(c);
+ if(t[3]===255&&t[0]===r&&t[1]===g&&t[2]===b)return false;
+ const same=i=>L[i+3]<=100&&Math.abs(p[i]-t[0])<8&&Math.abs(p[i+1]-t[1])<8&&Math.abs(p[i+2]-t[2])<8&&Math.abs(p[i+3]-t[3])<8;
+ const seen=new Uint8Array(W*H),st=[x,y];
+ while(st.length){const yy=st.pop(),xx=st.pop();const k=yy*W+xx;if(seen[k])continue;const i=k*4;if(!same(i))continue;seen[k]=1;
+  p[i]=r;p[i+1]=g;p[i+2]=b;p[i+3]=255;
+  st.push((xx+1)%W,yy,(xx-1+W)%W,yy);if(yy>0)st.push(xx,yy-1);if(yy<H-1)st.push(xx,yy+1);}
+ /* 선 밑 가장자리까지 살짝 번지게 해서 흰 틈 없애기 */
+ for(let k=0;k<W*H;k++){if(!seen[k])continue;const xx=k%W,yy=(k/W)|0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=(xx+dx+W)%W,ny=yy+dy;if(ny<0||ny>=H)continue;const j=(ny*W+nx)*4;if(L[j+3]>100){p[j]=r;p[j+1]=g;p[j+2]=b;p[j+3]=255;}}}
+ pc.putImageData(P,0,0);return true;
+}
+
+/* 3D에 입히기 */
+const mv=document.getElementById('mv'),note=document.getElementById('arNote');
+let ready=false,pending=false,busy=false;
+async function apply(){
+ if(!ready){pending=true;return;}
+ if(busy){pending=true;return;}busy=true;pending=false;
+ try{
+  const mat=mv.model.materials.find(m=>m.name==='canvas')||mv.model.materials[0];
+  const tex=await mv.createTexture(cv.toDataURL('image/png'));
+  mat.pbrMetallicRoughness.baseColorTexture.setTexture(tex);
+ }catch(e){note.textContent='3D에 입히는 중 문제가 생겼습니다: '+e.message;}
+ busy=false;if(pending)apply();
+}
+function changed(){compose();apply();}
+
+mv.addEventListener('load',()=>{ready=true;apply();
+ if(mv.canActivateAR){note.innerHTML='<strong>AR을 쓸 수 있는 기기입니다.</strong> 색칠을 마친 뒤 "AR로 보기"를 누르세요.';}
+ else{note.innerHTML='<strong>이 화면에서는 AR 버튼이 나오지 않습니다.</strong> 휴대폰 브라우저에서 https:// 주소로 열면 AR이 켜집니다. 색칠과 3D 회전은 여기서도 됩니다.';}
+});
+mv.addEventListener('error',()=>{note.textContent='3D 연등을 불러오지 못했습니다. lantern.glb 파일이 이 페이지와 같은 폴더에 있는지 확인해 주세요.';});
+
+/* 입력 */
+function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height];}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();const [x,y]=pos(e);
+ if(tool==='fill'){snapshot();if(fill(x,y,color))changed();else undoStack.pop();return;}
+ snapshot();drawing=true;last=[x,y];cv.setPointerCapture(e.pointerId);stroke(x,y);});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const [x,y]=pos(e);stroke(x,y);});
+const end=()=>{if(drawing){drawing=false;changed();}};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+function stroke(x,y){pc.strokeStyle=color;pc.lineWidth=22;pc.lineCap='round';pc.beginPath();pc.moveTo(last[0],last[1]);pc.lineTo(x,y);pc.stroke();last=[x,y];compose();}
+
+const pal=document.getElementById('pal');
+pal.innerHTML=cols.map((c,i)=>`<button class="sw" style="background:${c}" aria-label="색 ${i+1}" aria-pressed="${i===0}" data-c="${c}"></button>`).join('');
+pal.addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;color=b.dataset.c;for(const s of pal.children)s.setAttribute('aria-pressed',s===b);});
+const tF=document.getElementById('tFill'),tB=document.getElementById('tBrush');
+tF.onclick=()=>{tool='fill';tF.setAttribute('aria-pressed',true);tB.setAttribute('aria-pressed',false);};
+tB.onclick=()=>{tool='brush';tB.setAttribute('aria-pressed',true);tF.setAttribute('aria-pressed',false);};
+document.getElementById('undo').onclick=()=>{const d=undoStack.pop();if(d){pc.putImageData(d,0,0);changed();}};
+document.getElementById('reset').onclick=()=>{snapshot();pc.clearRect(0,0,W,H);changed();};
+document.getElementById('demo').onclick=()=>{snapshot();pc.clearRect(0,0,W,H);
+ const pick={big:'#e86f9a',dot:'#e9b949',side:'#f7b8c9',top:'#e9b949',bot:'#e9b949',band:'#d4452b',band2:'#d4452b',tband:'#1f5c4f',bband:'#1f5c4f',bg:'#f4d9a0'};
+ for(const [x,y,k] of seeds)fill(x,y,pick[k]);changed();};
+
+drawLines();compose();
+}
+</script>
+</body>
+</html>
