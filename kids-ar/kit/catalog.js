@@ -1,0 +1,42 @@
+// 체험 프로그램 30종 목록 — 기획서(어린이_디지털체험교실.pdf 2쪽)와 같은 번호·이름·분야
+// ready: 이번 고도화로 어린이판이 완성되어 런처에서 바로 열리는 것
+export const CATS = {
+  xr:    { name: '대표 체험',   color: '#7c5cf0', icon: '🌟' },
+  board: { name: '두뇌 보드게임', color: '#2f8f73', icon: '♟️' },
+  folk:  { name: '전통놀이 3D', color: '#e07a2e', icon: '🪁' },
+  art:   { name: '미술·만들기', color: '#e0457b', icon: '🎨' },
+  think: { name: '놀이·생각',   color: '#2f7fd6', icon: '🧩' },
+};
+export const PROGRAMS = [
+  { no: 1, id: 'xrcanvas', cat: 'xr', name: '상상온 XR 캔버스', desc: '석탑 도안을 칠하고 계절·시간을 골라 3D 국가유산 탑으로 감상 · 현장 XR Canvas 연결', ready: true, path: 'games/xrcanvas/index.html', thumb: '../games/xrcanvas/thumb.jpg' },
+  { no: 2, id: 'sketchstage', cat: 'xr', name: '살아나는 그림 무대', desc: '내가 그린 사람·동물 친구가 무대에서 걷고 춤춰요 · 큰 무대 연결', kit: true, ready: true, path: 'games/sketchstage/index.html', thumb: '../games/sketchstage/thumb.jpg' },
+  { no: 3, id: 'onmalgeum', cat: 'xr', name: '온맑음 어린이 그림 놀이', desc: '점선 길을 이으면 기차가 달리고, 이어 그린 그림을 전시관에 걸어요', ai: true, ready: true, path: 'games/onmalgeum/index.html', thumb: '../games/onmalgeum/thumb.jpg' },
+  { no: 4, id: 'masterpiece', cat: 'xr', name: '낙서가 명화로', desc: '흰 종이 낙서가 소용돌이·점 찍기·먹선 붓 터치 그림이 되어 액자에 걸려요', kit: true, ready: true, path: 'games/masterpiece/index.html', thumb: '../games/masterpiece/thumb.jpg' },
+  { no: 5, id: 'fourcut', cat: 'xr', name: '명화 네컷', desc: '명화 속 주인공이 되어 포즈 네 번 — 사진은 화면에만 보여요', kit: true, ready: true, path: 'games/fourcut/index.html', thumb: '../games/fourcut/thumb.jpg' },
+  { no: 6, id: 'janggi', cat: 'board', name: '장기', desc: '호랑이와 1:1 장기 · 친구와 마주 보고 · 말 가는 길 퀴즈 · 3D 팔각 알', ready: true, path: 'games/janggi/index.html', thumb: '../games/janggi/thumb.jpg' },
+  { no: 7, id: 'baduk', cat: 'board', name: '바둑', desc: '거북이·친구와 9줄/13줄 판 · 따먹기 또는 집 계산(한국기원 규칙) · 잡기 문제로 배우기', ready: true, path: 'games/baduk/index.html', thumb: '../games/baduk/thumb.jpg' },
+  { no: 8, id: 'omok', cat: 'board', name: '오목', desc: '토끼와 1:1 · 친구와 마주 보고 · 3·4 만들기 문제 · 렌주/자유 규칙', ready: true, path: 'games/omok/index.html', thumb: '../games/omok/thumb.jpg' },
+  { no: 9, id: 'chess', cat: 'board', name: '체스', desc: '부엉이와 1:1 · 친구와 마주 보고 · 말 움직임 따라가기 · FIDE 규칙 · 3D 말', ready: true, path: 'games/chess/index.html', thumb: '../games/chess/thumb.jpg' },
+  { no: 10, id: 'jegi',       cat: 'folk',  name: '제기차기', desc: '톡! 차 올려 이어 차기 · 둘이서 주고받기 · 내 제기 꾸미기', kit: true, ready: true, path: 'games/jegi/index.html', thumb: 't_jegi.jpg' },
+  { no: 11, id: 'kite',       cat: 'folk',  name: '연날리기', desc: '방패연·가오리연을 꾸며 하늘 높이 · 별과 복주머니 모으기', kit: true, ready: true, path: 'games/kite/index.html', thumb: 't_kite.jpg' },
+  { no: 12, id: 'marbles', cat: 'folk', name: '구슬치기', desc: '당겼다 놓아 세모 속 구슬 따먹기 · 까치와 번갈아 · 내 구슬 꾸미기', ready: true, path: 'games/marbles/index.html', thumb: '../games/marbles/thumb.jpg' },
+  { no: 13, id: 'biseok', cat: 'folk', name: '비석치기', desc: '단계별로 비석 맞혀 쓰러뜨리기 · 던지기 → 발등 → 머리 위 · 내 비석 꾸미기', ready: true, path: 'games/biseok/index.html', thumb: '../games/biseok/thumb.jpg' },
+  { no: 14, id: 'paengi',     cat: 'folk',  name: '팽이치기', desc: '내 팽이 꾸미기 · 채로 오래 돌리기 · 까치/친구와 겨루기 3판', kit: true, ready: true, path: 'games/paengi/index.html', thumb: 't_paengi.jpg' },
+  { no: 15, id: 'yut', cat: 'folk', name: '윷놀이', desc: '친구·까치와 3D 윷판 한 판 · 윷 던지기 연습 · 내 윷말 꾸미기', kit: true, ready: true, path: 'games/yut/index.html', thumb: '../games/yut/thumb.jpg' },
+  { no: 16, id: 'songpyeon', cat: 'folk', name: '송편 빚기', desc: '반죽 물들이기 → 굴리고 누르고 집어 빚기 → 쟁반에 담기 · 손님 주문', kit: true, ready: true, path: 'games/songpyeon/index.html', thumb: '../games/songpyeon/thumb.jpg' },
+  { no: 17, id: 'decal', cat: 'art', name: '데칼코마니', desc: '물감 톡톡 → 접고 문질러 펼치는 대칭 그림 · 후~ 불어 퍼뜨리기', ready: true, path: 'games/decal/index.html', thumb: '../games/decal/thumb.jpg' },
+  { no: 18, id: 'bubble', cat: 'art', name: '비눗방울 그림', desc: '후~ 불어 부풀린 거품을 찍는 동그란 무늬 · 3D 비눗방울 톡톡', ready: true, path: 'games/bubble/index.html', thumb: '../games/bubble/thumb.jpg' },
+  { no: 19, id: 'mandala', cat: 'art', name: '만다라', desc: '별·창살·바퀴 등 전통 무늬 8가지 골라 칠하기 — 한 칸 칠하면 대칭 칸도 함께', kit: true, ready: true, path: 'games/mandala/index.html', thumb: '../games/mandala/thumb.jpg' },
+  { no: 20, id: 'coloring', cat: 'art', name: '색칠하기', desc: '그날 고르는 맞춤 색칠 도안 — 칠하면 3D 장난감에 쏙', kit: true, ready: true, path: 'games/coloring/index.html', thumb: '../games/coloring/thumb.jpg' },
+  { no: 21, id: 'sticker', cat: 'art', name: '스티커 컬러링', desc: '번호 칸에 같은 색 스티커 붙이기 — 모자이크 그림이 나타나요 · 숨은 그림 맞히기', kit: true, ready: true, path: 'games/sticker/index.html', thumb: '../games/sticker/thumb.jpg' },
+  { no: 22, id: 'lightwin', cat: 'art', name: '빛 창 그림', desc: '한옥 창살에 색유리를 넣고, 해가 움직이며 방바닥·벽에 비치는 색 빛을 봐요', ready: true, path: 'games/lightwin/index.html', thumb: '../games/lightwin/thumb.jpg' },
+  { no: 23, id: 'plane', cat: 'art', name: '종이비행기', desc: '종이를 칠하고 접는 선을 쓱 따라 접어 언덕에서 날리기 · 링 통과·과녁 착륙', kit: true, ready: true, path: 'games/plane/index.html', thumb: '../games/plane/thumb.jpg' },
+  { no: 24, id: 'pinwheel', cat: 'art', name: '바람개비', desc: '꾸민 바람개비를 후~ 불어 돌리기 · 빨리 돌면 색이 섞여요', kit: true, ready: true, path: 'games/pinwheel/index.html', thumb: '../games/pinwheel/thumb.jpg' },
+  { no: 25, id: 'mask', cat: 'art', name: '가면 만들기', desc: '우리 탈을 칠해 카메라로 써 보거나 3D 친구에게 씌워 탈춤 따라 추기', kit: true, ready: true, path: 'games/mask/index.html', thumb: '../games/mask/thumb.jpg' },
+  { no: 26, id: 'sea', cat: 'art', name: '우리 바다 만들기', desc: '칠하거나 종이에 그린 바다 동물이 3D 바다를 헤엄쳐요 · 먹이 주기 · 바다 친구 탐구', ready: true, path: 'games/sea/index.html', thumb: '../games/sea/thumb.jpg' },
+  { no: 27, id: 'symmetry', cat: 'art', name: '대칭 그리기', desc: '반쪽을 보고 나머지 반쪽 그리기 · 거울 붓 놀이', ready: true, path: 'games/symmetry/index.html', thumb: '../games/symmetry/thumb.jpg' },
+  { no: 28, id: 'tangram', cat: 'think', name: '칠교 놀이', desc: '일곱 조각으로 모양 만들기 · 문제 35개 · 마음대로 만들어 이름 짓기', kit: true, ready: true, path: 'games/tangram/index.html', thumb: '../games/tangram/thumb.jpg' },
+  { no: 29, id: 'ten', cat: 'think', name: '떡 나누기', desc: '토끼 떡집에서 10 만들기 · 톡톡 세기 · 가르기와 모으기', ready: true, path: 'games/ten/index.html', thumb: '../games/ten/thumb.jpg' },
+  { no: 30, id: 'fishing', cat: 'think', name: '강가 낚시', desc: '찌를 보고 타이밍 맞춰 낚기 · 우리 민물고기 도감 8종', ready: true, path: 'games/fishing/index.html', thumb: '../games/fishing/thumb.jpg' },
+];
+export const byId = id => PROGRAMS.find(p => p.id === id);

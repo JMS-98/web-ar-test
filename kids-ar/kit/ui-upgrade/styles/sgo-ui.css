@@ -1,0 +1,95 @@
+/* Optional review overlay. Load AFTER all existing styles. Requires sgo-ui on <html>. */
+html.sgo-ui{--sgo-ink:#234746;--sgo-primary:#24695E;--sgo-paper:#FFFCF5;--sgo-bg:#F6F3EA;--sgo-border:#B6C4B9;--sgo-scale:1;--sgo-tap:56px;--round:'Pretendard','Malgun Gothic',sans-serif;--ink:var(--sgo-ink);--head:var(--sgo-ink);--muted:#50665D;--surface:var(--sgo-paper);--bg:var(--sgo-bg)}
+html.sgo-ui[data-sgo-mode="senior"]{--sgo-tap:64px}
+.sgo-ui .btn,.sgo-ui .tab,.sgo-ui .lp-btn,.sgo-ui .topbar button.home{border-image:none!important;background:var(--sgo-paper)!important;border:2px solid var(--sgo-border)!important;border-radius:16px!important;box-shadow:0 2px 0 #DCE3D9!important;color:var(--sgo-ink)!important;text-shadow:none!important;filter:none!important;font-family:var(--round)!important;font-weight:700!important;align-items:center!important;justify-content:center!important;transform:none!important}
+/* 상상온 적용: 크기(글자·여백·높이)는 !important 없이 — 놀이가 #아이디로 따로 정한 작은 단추 크기(온맑음 갈래 단추 등)는 그대로 두고, 나머지 단추에만 새 크기 */
+.sgo-ui .btn,.sgo-ui .tab,.sgo-ui .lp-btn,.sgo-ui .topbar button.home{font-size:21px;line-height:1.25;letter-spacing:0;gap:10px;min-height:calc(var(--sgo-tap) / var(--sgo-scale));padding:10px 18px}
+.sgo-ui .btn.cta,.sgo-ui .btn.glow,.sgo-ui .btn.done{background:var(--sgo-primary)!important;color:#FFFDF7!important;border-color:var(--sgo-primary)!important}
+.sgo-ui .btn:disabled{background:#E9EDE6!important;color:#69746D!important;border-color:#C8D0C8!important;box-shadow:none!important;opacity:1}
+.sgo-ui .btn.on,.sgo-ui .btn.sel,.sgo-ui .tab.on,.sgo-ui .lp-btn.on{background:#E0EFE7!important;border-color:#24695E!important;box-shadow:inset 0 0 0 1px #24695E!important}
+.sgo-ui .btn:active:not(:disabled),.sgo-ui .tab:active,.sgo-ui .lp-btn:active{transform:translateY(1px)!important;box-shadow:none!important}
+.sgo-ui :is(button,[role="button"],a,input,select):focus-visible{outline:4px solid #8B481F!important;outline-offset:4px}
+.sgo-ui .btn::before,.sgo-ui .ic::before,.sgo-ui .topbar .title button.home::before{content:none!important;background:none!important}
+.sgo-ui .sgo-control{width:auto!important;min-width:calc(var(--sgo-tap) / var(--sgo-scale))!important;height:auto!important;max-width:none!important;white-space:nowrap}
+.sgo-ui .sgo-control>.sgo-label{display:inline!important;font-size:20px!important;line-height:1.25!important}
+.sgo-ui .sgo-control>.sgo-icon{display:inline-block!important;flex:0 0 26px;width:26px!important;height:26px!important;min-width:26px;margin:0!important;vertical-align:middle;transform:none!important;filter:none!important;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.sgo-ui .sgo-control>.sgo-hidden{display:none!important}
+.sgo-ui .sgo-original-control-image{display:none!important}
+.sgo-ui .btn.big{min-height:calc(72px / var(--sgo-scale))!important;font-size:28px!important}
+.sgo-ui .btn.round{border-radius:16px!important}
+.sgo-ui .vpanel{border-image:none!important;background:var(--sgo-paper);border:1px solid #D7DED2;border-radius:28px;filter:none;box-shadow:0 5px 18px #23474612}
+.sgo-ui .card,.sgo-ui .pcard,.sgo-ui .mcard,.sgo-ui .panel,.sgo-ui .pgroup,.sgo-ui .pcard2{border-image:none!important;border:1px solid #CDD8CE!important;border-radius:22px!important;background:var(--sgo-paper)!important;box-shadow:0 3px 0 #DEE5DA!important;filter:none!important;transform:none!important}
+.sgo-ui .card.sel,.sgo-ui .mcard.sel,.sgo-ui .acard.sel{border:3px solid #24695E!important;box-shadow:0 0 0 3px #E0EFE7!important}
+.sgo-ui .tab{height:auto!important;min-width:0!important;font-size:20px!important}
+.sgo-ui .tabs{gap:12px!important}.sgo-ui .vhead-r,.sgo-ui .corner-l,.sgo-ui .corner-r,.sgo-ui .rbtns{gap:12px!important}
+.sgo-ui .vtitle h1.head{font-size:36px;font-family:var(--round);font-weight:750}
+.sgo-ui .village-bg,.sgo-ui .vscreen,.sgo-ui .g-mode{background:var(--sgo-bg)!important}
+.sgo-ui .g-title .logoword,.sgo-ui .title-card .brand{animation:none!important}
+.sgo-ui .sgo-game-title{position:relative;z-index:2;font:800 76px/1.25 var(--round);letter-spacing:-2px;color:var(--sgo-ink);background:#FFFCF5F5;padding:20px 36px;border-radius:24px;border:1px solid #D7DED2;text-shadow:none;margin:0}
+.sgo-ui .sgo-brand-title{font:850 82px/1.2 var(--round);letter-spacing:-4px;color:var(--sgo-ink)}
+.sgo-ui .sgo-brand-sub{font:700 28px/1.4 var(--round);color:#50665D}
+.sgo-ui .title-card{border-radius:28px;box-shadow:0 4px 14px #23474618!important;border:1px solid #D7DED2;gap:14px!important}
+.sgo-ui .title-card .tagline{font-size:23px}.sgo-ui .g-title .sub{font-size:24px;box-shadow:none;border:1px solid #D7DED2;border-radius:18px}
+.sgo-ui .sgo-hide-raster-title{display:none!important}
+.sgo-ui .pcard .th img.pic{filter:none!important;transition:none!important}.sgo-ui .pcard:active .th img.pic{transform:translate(-50%,-50%)!important}
+.sgo-ui .logoword,.sgo-ui .head,.sgo-ui .hand,.sgo-ui .hand-in,.sgo-ui .tw{animation:none!important;text-shadow:none!important}
+.sgo-ui .topbar{box-shadow:0 1px 0 #CDD8CE;background:var(--sgo-paper)!important;gap:12px;padding-top:7px;padding-bottom:7px}
+.sgo-ui .topbar .title{min-width:0;gap:12px;font-size:25px;white-space:nowrap}
+.sgo-ui .pscreen .topbar .tip{font-size:17px;line-height:1.35;background:#EDF1E8;box-shadow:none;min-width:100px;margin:0 4px}
+.sgo-ui .pscreen .ur{width:auto!important}.sgo-ui .pscreen .lp-btn{justify-content:flex-start!important;padding:9px 12px!important;font-size:20px!important}
+.sgo-ui .lp,.sgo-ui .rp,.sgo-ui .grid,.sgo-ui .sbook{scrollbar-width:thin!important;scrollbar-color:#819C8B transparent}
+.sgo-ui .lp::-webkit-scrollbar,.sgo-ui .rp::-webkit-scrollbar,.sgo-ui .grid::-webkit-scrollbar{display:block!important;width:8px}
+.sgo-ui .pgroup h4,.sgo-ui .pcard2 h4{font-size:19px;line-height:1.4;margin-bottom:10px}
+.sgo-ui .paper{box-shadow:0 0 0 2px #B6C4B9,0 4px 8px #23474614!important;border-radius:12px!important}
+/* 상상온 적용: 안내 글(.ghint)은 글자 크기·한 줄 배치를 놀이 것 그대로(긴 안내가 두 줄로 커져 단추 줄을 덮던 것) — 겉모습만 새 디자인 */
+.sgo-ui .ghint{text-align:center;border-radius:18px;box-shadow:none;border:1px solid #B6C4B9}
+.sgo-ui .rcard{box-shadow:0 6px 20px #23474626!important;border:1px solid #CDD8CE;animation:none!important}
+.sgo-ui .pcard .nm,.sgo-ui .mcard .name{font-family:var(--round);font-weight:750}.sgo-ui .sgo-selector-check{color:#24695E;font-size:18px;line-height:1.3}
+.sgo-ui[data-sgo-mode="senior"] .btn,.sgo-ui[data-sgo-mode="senior"] .lp-btn{font-size:23px!important}.sgo-ui[data-sgo-mode="senior"] .sgo-label{font-size:22px!important}
+@media(prefers-reduced-motion:reduce){.sgo-ui *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}/* Refinements from actual 1280x800 app capture. */
+.sgo-ui .sgo-control{flex-direction:row!important}
+.sgo-ui .pscreen .topbar{height:84px!important}
+.sgo-ui .pscreen .lp,.sgo-ui .pscreen .rp,.sgo-ui .pscreen .pwrap{top:96px!important}
+.sgo-ui .pscreen .pgroup:is(.g2,.gs){gap:8px!important;padding:10px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.sgo-ui .pscreen .pgroup:is(.g2,.gs) h4{margin:0 0 4px!important}
+.sgo-ui .pscreen .lp .pgroup:is(.g2,.gs) .lp-btn{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:3px!important;min-height:calc(var(--sgo-tap) / var(--sgo-scale))!important;padding:6px 3px!important;margin:0!important;font-size:18px!important;line-height:1.2!important}
+.sgo-ui .pscreen .lp .pgroup .sgo-label{font-size:17px!important;white-space:normal!important;word-break:keep-all}
+.sgo-ui .pscreen .lp .pgroup .sgo-icon{width:22px!important;height:22px!important;flex:0 0 22px}
+.sgo-ui .sw{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;padding:6px}
+.sgo-ui .sw button{position:relative;min-width:calc(var(--sgo-tap) / var(--sgo-scale));min-height:calc(var(--sgo-tap) / var(--sgo-scale));aspect-ratio:1;border-radius:14px!important;border:1.5px solid #6A7D70!important;box-shadow:none!important}
+.sgo-ui .sw button.on{outline:3px solid #234746!important;outline-offset:3px}
+.sgo-ui .sw button.on::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font-size:28px;font-weight:900;color:var(--sgo-check,#213C3B);text-shadow:0 1px 2px #0003}
+.sgo-ui .sw.basic:not(.sgo-expanded) .sgo-extra-color{display:none!important}
+.sgo-ui .sgo-more-colors{margin-top:12px;width:100%;font-size:18px!important}
+.sgo-ui .topbar .title button.home{width:auto!important}
+.sgo-ui .lp .pgroup .lp-btn:not(.on) .sgo-icon{color:#234746!important}
+.sgo-ui .topbar .title button.home.sgo-control{display:inline-flex!important}
+:root.sgo-ui .pscreen[data-plv="1"] .lp [data-lv],:root.sgo-ui:not(.detail) .pscreen[data-plv="2"] .lp [data-lv="3"]{display:none!important}
+.sgo-ui .sgo-control[hidden],.sgo-ui .sgo-control[style*="display: none"],.sgo-ui .sgo-control[style*="display:none"]{display:none!important}
+.sgo-ui .pscreen>.helper{left:50%!important;top:auto!important;bottom:108px!important;transform:translateX(-50%)!important}
+.sgo-ui .pscreen>.helper .hand{display:none!important}
+.sgo-ui .pscreen>.helper .bubble{font-size:18px!important;padding:8px 18px!important;border:1px solid #B6C4B9;box-shadow:none!important;border-radius:12px}
+
+.sgo-ui .pscreen .lp .pgroup:is(.g2,.gs){padding:8px!important;gap:8px!important}
+.sgo-ui .pscreen .lp .pgroup:is(.g2,.gs) .lp-btn{padding:4px 3px!important;gap:2px!important}
+.sgo-ui .pscreen .lp .pgroup .sgo-icon{height:18px!important;width:18px!important;flex-basis:18px!important}
+.sgo-ui .pscreen .lp .pgroup .sgo-label{font-size:17px!important;line-height:1.2!important}
+.sgo-ui .sw button{aspect-ratio:auto!important;height:calc(var(--sgo-tap) / var(--sgo-scale));}
+
+/* ── 상상온 적용 보정(12/12, 실제 화면 재서 고침) ─────────────────────────────
+   1) 고학년 칠하기: 도구가 많아 왼쪽 칸이 넘치면(paint-ui.js fitLp 가 .tight2 를 붙임) 세 칸 한 줄로 — 「색 집기」까지 스크롤 없이 보이게
+   2) 제목+작은 설명(<br><small>)이 든 단추는 위아래로 쌓는다(과제 고르기 창 등) */
+.sgo-ui .pscreen .lp.tight2 .pgroup:is(.g2,.gs){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:8px!important}
+.sgo-ui .pscreen .lp.tight2 .pgroup:is(.g2,.gs) h4{font-size:17px!important;margin:0 0 2px!important}
+.sgo-ui .pscreen .lp.tight2 .pgroup:is(.g2,.gs) .lp-btn{padding:3px 1px!important;gap:1px!important;min-height:calc(56px / var(--sgo-scale))!important}
+.sgo-ui .pscreen .lp.tight2 .pgroup .sgo-icon{width:16px!important;height:16px!important;flex-basis:16px!important}
+.sgo-ui .pscreen .lp.tight2 .pgroup .sgo-label{font-size:14px!important;line-height:1.1!important;letter-spacing:-0.3px}
+.sgo-ui .btn:has(> br){flex-direction:column!important;gap:2px!important;font-size:20px!important;line-height:1.2!important;padding:8px 14px!important;white-space:normal!important}
+.sgo-ui .btn:has(> br) > small{display:block;font-weight:600;line-height:1.3}
+.sgo-ui .pscreen .lp.tight2 .pgroup:is(.g2,.gs) .lp-btn{font-size:14px!important;line-height:1.1!important;letter-spacing:-0.3px}
+.sgo-ui .pscreen .lp.tight2 .pgroup.gs .lp-btn svg{width:40px;height:12px}
+/* 3) 조금 넘칠 때(.tight)는 칸 여백만 줄여 두 칸을 지킨다(저학년). 그래도 넘치면 위 .tight2 세 칸 */
+.sgo-ui .pscreen .lp.tight .pgroup:is(.g2,.gs){padding:6px 8px!important;gap:6px!important}
+.sgo-ui .pscreen .lp.tight .pgroup:is(.g2,.gs) h4{font-size:17px!important;margin:0 0 2px!important;line-height:1.3!important}
+/* 4) 새 카드 테두리 1px 만큼 안쪽 여백을 줄여 안 단추 끝선을 그대로(오늘의 체험 칸: 바깥에서 24px) */
+.sgo-ui .today.card{padding:21px 23px 23px!important}
